@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="../../assets/img/Logos/isotipo_LA.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Ejemplo de invitación digital premium para una fiesta de quince años.">
+  <title>Mis quince | Invitación de ejemplo</title>
+  <style>
+    :root {
+      --ink: #f7eced;
+      --muted: #d0bfc5;
+      --wine: #4b1f36;
+      --wine-dark: #25121f;
+      --plum: #713b59;
+      --rose: #d89baa;
+      --rose-light: #f3d9db;
+      --gold: #dfc08a;
+      --surface: #fff8f3;
+      --surface-ink: #39232e;
+      --soft: #f3e8e7;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--surface-ink); background: var(--surface); font-family: Georgia, "Times New Roman", serif; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    .cover {
+      min-height: 100svh; display: grid; place-items: center; padding: 30px 20px;
+      position: relative; isolation: isolate; overflow: hidden; text-align: center; color: var(--ink);
+      background: radial-gradient(ellipse at 50% 32%, #854c67 0, transparent 42%),
+        linear-gradient(145deg, #21101c, #482238 58%, #1c111d);
+    }
+    .cover::before, .cover::after {
+      content: "✦"; position: absolute; color: var(--gold); opacity: .6;
+      animation: shimmer 4s ease-in-out infinite;
+    }
+    .cover::before { top: 13%; left: 12%; font-size: 2rem; }
+    .cover::after { right: 13%; bottom: 14%; font-size: 1.5rem; animation-delay: -2s; }
+    .cover-glow {
+      position: absolute; z-index: -1; width: min(78vw, 620px); aspect-ratio: 1;
+      border: 1px solid #dfc08a24; border-radius: 50%;
+      box-shadow: 0 0 100px #d89baa18, inset 0 0 80px #d89baa0d;
+      animation: breathe 7s ease-in-out infinite;
+    }
+    .cover-frame {
+      width: min(540px, 100%); padding: clamp(42px, 9vw, 76px) 24px;
+      position: relative; border: 1px solid #dfc08a99;
+      outline: 1px solid #dfc08a38; outline-offset: 8px;
+      background: #21101c26; animation: rise .9s ease both;
+    }
+    .eyebrow, .subtitle, .scroll-hint, .kicker, .btn, .pass, footer {
+      font-family: Arial, Helvetica, sans-serif; text-transform: uppercase;
+    }
+    .eyebrow { color: var(--gold); font-size: 10px; letter-spacing: .28em; }
+    .cover h1 { margin: 24px 0 12px; font-size: clamp(3.3rem, 11vw, 6.4rem); line-height: .88; font-weight: 400; }
+    .cover h1 span { display: block; color: var(--rose-light); font-style: italic; }
+    .subtitle { margin: 27px 0 14px; font-size: 11px; letter-spacing: .22em; }
+    .guest { margin: 0 0 8px; color: var(--rose-light); font-size: 1rem; }
+    .pass { margin: 0 0 26px; color: var(--muted); font-size: 9px; letter-spacing: .12em; }
+    .btn {
+      display: inline-block; padding: 13px 23px; border: 1px solid var(--gold);
+      border-radius: 2px; background: var(--gold); color: #2a1721;
+      font-size: 10px; font-weight: 700; letter-spacing: .13em; text-decoration: none;
+      cursor: pointer; transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+    }
+    .btn:hover { transform: translateY(-3px); background: var(--rose-light); box-shadow: 0 8px 24px #14091466; }
+    .btn.outline { color: var(--ink); background: transparent; }
+    .scroll-hint { display: block; margin-top: 24px; color: #e5d3d6; font-size: 9px; letter-spacing: .15em; }
+    .invitation { display: none; }
+    .invitation.visible { display: block; animation: reveal .8s ease both; }
+    .section { padding: 78px 20px; text-align: center; }
+    .inner { width: min(800px, 100%); margin: 0 auto; }
+    .ornament { color: var(--plum); font-size: 1.65rem; letter-spacing: .38em; }
+    .kicker { color: var(--plum); font-size: 10px; letter-spacing: .23em; }
+    h2 { margin: 16px 0; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.08; font-weight: 400; }
+    .intro p, .detail p, .rsvp p { max-width: 590px; margin: 12px auto; color: #75616a; line-height: 1.85; }
+    .name { margin: 15px 0; color: var(--plum); font-size: clamp(2.6rem, 8vw, 4.8rem); font-style: italic; }
+    .photo-section { padding: 0; overflow: hidden; background: var(--wine-dark); }
+    .photo-panel {
+      min-height: min(78vh, 700px); display: grid; align-items: end; position: relative;
+      overflow: hidden; text-align: left; color: white;
+    }
+    .photo-panel img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 44%;
+      opacity: .73; animation: photo-arrive 1.2s ease both, slow-zoom 24s ease-in-out infinite alternate;
+    }
+    .photo-panel::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(0deg, #1b101eeF, #26132122 65%, #21101c40);
+    }
+    .photo-caption { width: min(800px, 100%); position: relative; z-index: 1; margin: 0 auto; padding: 48px 24px 54px; }
+    .photo-caption .kicker { color: var(--gold); }
+    .photo-caption h2 { max-width: 600px; margin-bottom: 0; }
+    .countdown-section { color: var(--ink); background: linear-gradient(135deg, var(--wine-dark), var(--wine)); }
+    .countdown-section .kicker { color: var(--gold); }
+    .countdown-section p { color: #decbd0; }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+    .time-box { padding: 18px 8px; border: 1px solid #dfc08a55; background: #fff1; }
+    .time-box strong { display: block; color: var(--gold); font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 400; }
+    .time-box span { color: #decbd0; font: 9px Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .details { background: var(--soft); }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 32px; }
+    .detail {
+      padding: 28px 18px; border: 1px solid #e0c8c9; background: #fffaf7;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .detail:hover { transform: translateY(-5px); box-shadow: 0 16px 34px #40233318; }
+    .detail h3 { margin: 12px 0 8px; color: var(--wine); font-size: 1.5rem; font-weight: 400; }
+    .detail p { font-size: .94rem; }
+    .detail .btn { margin-top: 8px; background: var(--wine); color: white; border-color: var(--wine); }
+    .dress { background: var(--surface); }
+    .dress-code { display: inline-block; margin-top: 12px; padding: 16px 28px; border-top: 1px solid #d3b98d; border-bottom: 1px solid #d3b98d; letter-spacing: .12em; }
+    .gifts { background: var(--soft); }
+    .gift-panel { max-width: 580px; margin: 28px auto 0; padding: 28px; border: 1px solid #e0c8c9; background: #fffaf7; }
+    .gift-panel p { color: #75616a; line-height: 1.8; }
+    .gift-info[hidden] { display: none; }
+    .rsvp { color: var(--ink); background: var(--wine-dark); }
+    .rsvp .kicker { color: var(--gold); }
+    .rsvp p { color: #decbd0; }
+    .rsvp .btn { margin-top: 8px; }
+    .back-top { display: inline-block; margin-top: 20px; }
+    footer { padding: 26px 16px; text-align: center; color: #decbd0; background: #180f18; font-size: 9px; letter-spacing: .1em; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes shimmer { 0%, 100% { opacity: .38; transform: scale(.9) rotate(0); } 50% { opacity: .9; transform: scale(1.12) rotate(18deg); } }
+    @keyframes breathe { 0%, 100% { transform: scale(.96); opacity: .55; } 50% { transform: scale(1.04); opacity: 1; } }
+    @keyframes photo-arrive { from { opacity: 0; } to { opacity: .73; } }
+    @keyframes slow-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+    @media (max-width: 560px) {
+      .detail-grid { grid-template-columns: 1fr; }
+      .countdown { gap: 6px; }
+      .time-box { padding: 14px 3px; }
+      .time-box span { font-size: 8px; letter-spacing: .05em; }
+      .section { padding: 62px 18px; }
+      .photo-panel { min-height: 66vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="cover" id="portada">
+    <div class="cover-glow" aria-hidden="true"></div>
+    <div class="cover-frame">
+      <div class="eyebrow">Una noche de sueños y alegría</div>
+      <h1>Mis <span>Quince</span></h1>
+      <div class="subtitle">Valentina Isabella Torres</div>
+      <p class="guest">Con mucho cariño para:</p>
+      <p class="guest" id="guestName">Familia y amigos</p>
+      <p class="pass">Admisión: 1 pase</p>
+      <button class="btn" id="openBtn" type="button">Abrir invitación ✦</button>
+      <span class="scroll-hint">UNA VEZ ABIERTA, DESLIZA PARA DESCUBRIR LOS DETALLES</span>
+    </div>
+  </header>
+
+  <main class="invitation" id="invitation">
+    <section class="section intro">
+      <div class="inner">
+        <div class="ornament">✧ ❦ ✧</div>
+        <div class="kicker">Mis quince años</div>
+        <h2>Una noche que guardaré en el corazón</h2>
+        <div class="name">Valentina Isabella</div>
+        <p>Con mucha ilusión quiero invitarte a celebrar mis quince años. Será una noche para compartir, bailar y crear recuerdos que nos acompañarán siempre.</p>
+        <p>Tu presencia hará que este día sea aún más especial.</p>
+      </div>
+    </section>
+
+    <section class="photo-section" aria-label="Decoración de la celebración">
+      <div class="photo-panel">
+        <img src="../../eventos_creados/XV-cumple/imgs/image.png" alt="Decoración elegante en tonos rosa y dorado para una fiesta de quince años">
+        <div class="photo-caption">
+          <div class="kicker">Una celebración inolvidable</div>
+          <h2>Un sueño hecho realidad</h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="section countdown-section">
+      <div class="inner">
+        <div class="kicker">La cuenta regresiva ha comenzado</div>
+        <h2>Falta muy poco</h2>
+        <p>Nos vemos el domingo 12 de diciembre de 2027.</p>
+        <div class="countdown" aria-label="Cuenta regresiva hasta el evento">
+          <div class="time-box"><strong id="days">00</strong><span>Días</span></div>
+          <div class="time-box"><strong id="hours">00</strong><span>Horas</span></div>
+          <div class="time-box"><strong id="minutes">00</strong><span>Minutos</span></div>
+          <div class="time-box"><strong id="seconds">00</strong><span>Segundos</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section details">
+      <div class="inner">
+        <div class="kicker">Detalles del evento</div>
+        <h2>Me encantará verte</h2>
+        <div class="detail-grid">
+          <article class="detail">
+            <div class="ornament">✧</div>
+            <h3>Recepción</h3>
+            <p><strong>Salón Jardines de Luna</strong></p>
+            <p>Domingo 12 de diciembre<br>20:00</p>
+            <p>Av. de los Ejemplos 123, Guayaquil</p>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Ubicacion+del+evento" target="_blank" rel="noopener">Ver mapa</a>
+          </article>
+          <article class="detail">
+            <div class="ornament">✧</div>
+            <h3>La celebración</h3>
+            <p><strong>Una noche para brillar</strong></p>
+            <p>La cena y el baile comenzarán a las 21:00.</p>
+            <p>¡Gracias por acompañarme en este momento tan especial!</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dress">
+      <div class="inner">
+        <div class="ornament">✧</div>
+        <div class="kicker">Código de vestimenta</div>
+        <h2>Elegancia formal</h2>
+        <div class="dress-code">VESTIMENTA FORMAL</div>
+        <p>Elige tu atuendo formal favorito y prepárate para disfrutar una noche llena de alegría.</p>
+      </div>
+    </section>
+
+    <section class="section gifts">
+      <div class="inner">
+        <div class="kicker">Un detalle de cariño</div>
+        <h2>Regalos</h2>
+        <div class="gift-panel">
+          <div class="ornament">♡</div>
+          <p>Lo más importante para mí es contar con tu presencia. Si deseas tener un detalle, puedes hacerlo mediante un sobre.</p>
+          <button class="btn" id="giftBtn" type="button" aria-expanded="false" aria-controls="giftInfo">Ver información</button>
+          <p class="gift-info" id="giftInfo" hidden>Este es un dato de demostración. Reemplázalo por la información real al personalizar la invitación.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section rsvp">
+      <div class="inner">
+        <div class="kicker">Será un honor contar contigo</div>
+        <h2>¿Me acompañas?</h2>
+        <p>Confirma tu asistencia para ayudarme a preparar cada detalle. El enlace usa un número ficticio; reemplázalo antes de compartir la invitación.</p>
+        <a class="btn" id="rsvpBtn" href="#" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+        <br>
+        <a class="btn outline back-top" href="#portada">Volver a la portada ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>INVITACIÓN DE DEMOSTRACIÓN · NOMBRES, FECHA Y LUGAR FICTICIOS</footer>
+
+  <script>
+    const openBtn = document.getElementById("openBtn");
+    const invitation = document.getElementById("invitation");
+    openBtn.addEventListener("click", () => {
+      invitation.classList.add("visible");
+      openBtn.textContent = "Invitación abierta ✓";
+      openBtn.disabled = true;
+      invitation.scrollIntoView({ behavior: "smooth" });
+    });
+
+    const eventDate = new Date("2027-12-12T20:00:00-05:00").getTime();
+    function updateCountdown() {
+      const distance = eventDate - Date.now();
+      const values = distance > 0 ? {
+        days: Math.floor(distance / 86400000),
+        hours: Math.floor((distance % 86400000) / 3600000),
+        minutes: Math.floor((distance % 3600000) / 60000),
+        seconds: Math.floor((distance % 60000) / 1000)
+      } : { days: 0, hours: 0, minutes: 0, seconds: 0 };
+      Object.entries(values).forEach(([id, value]) => {
+        document.getElementById(id).textContent = String(value).padStart(2, "0");
+      });
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const giftBtn = document.getElementById("giftBtn");
+    giftBtn.addEventListener("click", () => {
+      const info = document.getElementById("giftInfo");
+      info.hidden = !info.hidden;
+      giftBtn.textContent = info.hidden ? "Ver información" : "Ocultar información";
+      giftBtn.setAttribute("aria-expanded", String(!info.hidden));
+    });
+
+    const eventConfig = {
+      whatsappNumber: "", // Código de país + número, solo dígitos.
+      confirmationMessage: "Hola, confirmo mi asistencia a los quince años de Valentina Isabella."
+    };
+    const whatsappNumber = eventConfig.whatsappNumber;
+    const message = eventConfig.confirmationMessage;
+    const rsvpButton = document.getElementById("rsvpBtn");
+    if (whatsappNumber) {
+      rsvpButton.href = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+    } else {
+      rsvpButton.href = "#";
+      rsvpButton.addEventListener("click", event => {
+        event.preventDefault();
+        alert("Confirmación de demostración: configura el número del evento antes de entregar esta invitación.");
+      });
+    }
+  </script>
+</body>
+</html>
